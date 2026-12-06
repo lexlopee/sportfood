@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axiosClient from "../api/axiosClient";
 import { useAuth } from "../context/AuthContext";
+import { Link } from "react-router-dom";
 
 function RutinasPage() {
   const [rutinas, setRutinas] = useState([]);
@@ -87,7 +88,9 @@ function RutinasPage() {
       <ul>
         {rutinas.map((r) => (
           <li key={r.idRutina}>
-            {r.nombre} — {r.tiempo} min
+            <Link to={`/routines/${r.idRutina}`}>
+              {r.nombre} — {r.tiempo} min
+            </Link>
           </li>
         ))}
       </ul>

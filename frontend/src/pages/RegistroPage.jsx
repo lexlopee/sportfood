@@ -45,7 +45,6 @@ function RegistroPage() {
     <form onSubmit={registrar}>
       <h2>Crear cuenta</h2>
 
-      {/* 4. Te doy el primer input. Haz los otros cuatro igual */}
       <input
         type="email"
         value={correo}

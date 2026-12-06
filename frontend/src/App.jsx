@@ -8,6 +8,7 @@ import RegistroPage from "./pages/RegistroPage";
 import FavoritosPage from "./pages/FavoritosPage";
 import EjerciciosPage from "./pages/EjerciciosPage";
 import RutinasPage from "./pages/RutinasPage";
+import RutinasDetallePage from "./pages/RutinasDetallePage";
 
 function Menu() {
   const { token, logout } = useAuth();
@@ -21,6 +22,8 @@ function Menu() {
           {" | "}<Link to="/ejercicios">Ejercicios</Link>
           {" | "}<Link to="/favoritos">Favoritos</Link>
           {" | "}<Link to="/routines">Rutinas</Link>
+          
+          
         </>
       )}
       {token ? (
@@ -41,6 +44,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/registro" element={<RegistroPage />} />
+          
           <Route
             path="/favoritos"
             element={
@@ -70,6 +74,14 @@ function App() {
             element={
               <RutaProtegida>
                 <RutinasPage />
+              </RutaProtegida>
+            }
+          />
+          <Route
+            path="/routines/:id"
+            element={
+              <RutaProtegida>
+                <RutinasDetallePage />
               </RutaProtegida>
             }
           />
